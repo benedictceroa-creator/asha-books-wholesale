@@ -7,13 +7,13 @@
 // mounts then.
 (function () {
   var SALE_END_UTC  = Date.UTC(2026, 11, 25, 18, 30); // 26 Dec 00:00 IST
-  var ORDER_BY_UTC  = Date.UTC(2026, 11, 5, 18, 30);  // 6 Dec 00:00 IST
   var now = Date.now();
   if (now >= SALE_END_UTC) return;
 
   var mount = document.getElementById('xmasBanner');
   var label = mount ? (mount.getAttribute('data-label') || 'page') : 'page';
   var onEnglishPage = label === 'english';
+  var isHero = mount && mount.getAttribute('data-variant') === 'hero';
 
   // Fonts
   var font = document.createElement('link');
@@ -42,7 +42,6 @@
     '.xs-btn:hover{background:#6F141D;transform:translateY(-1px)}' +
     '.xs-fine{font-size:.74rem;color:#8a7766;margin:12px 0 0;line-height:1.55}' +
     '.xs-fine a{color:#1a7f45;font-weight:700;text-decoration:none}' +
-    '.xs-deadline{display:inline-block;background:#fff;border:1px solid #F1C6CD;color:' + RED_BRIGHT + ';font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:20px;margin-top:12px}' +
     '.xs-book{position:relative;height:250px;display:flex;align-items:center;justify-content:center}' +
     '.xs-book img{position:relative;height:230px;width:auto;transform:rotate(-12deg);mix-blend-mode:multiply}' +
     '.xs-book:before{content:"";position:absolute;left:50%;bottom:8px;width:150px;height:22px;margin-left:-70px;border-radius:50%;background:radial-gradient(ellipse,rgba(70,30,15,.28),rgba(70,30,15,0) 70%)}' +
@@ -56,6 +55,35 @@
       '.xs-btn{width:100%;justify-content:center}' +
       '.xs-deco-r{width:190px!important;height:142px!important;right:-50px!important;bottom:-50px!important}' +
       '.xs-inner{padding-bottom:60px}' +
+    '}' +
+    // Hero variant: full-width band at the top of the page
+    '.xs-hero{max-width:none;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #EADFCF;' +
+      'background-image:radial-gradient(ellipse at 35% 45%,#fff 0%,rgba(255,255,255,0) 55%),radial-gradient(circle at 80% 20%,rgba(176,141,74,.10),rgba(176,141,74,0) 40%)}' +
+    '.xs-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,' + RED + ',' + GOLD + ',' + RED + ')}' +
+    '.xs-hero .xs-inner{max-width:1160px;margin:0 auto;min-height:440px;padding:56px 48px 52px;gap:24px}' +
+    '.xs-hero .xs-eyebrow{font-size:.86rem;letter-spacing:.26em;margin-bottom:10px}' +
+    '.xs-hero .xs-head .xs-big{font-size:clamp(4.4rem,11vw,8.4rem)}' +
+    '.xs-hero .xs-rule{font-size:1.05rem;letter-spacing:.24em;margin-top:16px}.xs-hero .xs-rule:before,.xs-hero .xs-rule:after{width:56px}' +
+    '.xs-hero .xs-until{font-size:1.4rem;margin:12px 0 26px}' +
+    '.xs-hero .xs-btn{font-size:1rem;padding:16px 34px}' +
+    '.xs-hero .xs-fine{font-size:.8rem;margin-top:18px}' +
+    '.xs-hero .xs-book{height:360px}.xs-hero .xs-book img{height:330px}' +
+    '.xs-hero .xs-book:before{width:220px;margin-left:-100px;height:28px}' +
+    '.xs-hero .xs-bow{width:130px;height:130px;right:10%}' +
+    '.xs-hero .xs-deco-l{width:330px!important;height:264px!important}' +
+    '.xs-hero .xs-deco-r{width:420px!important;height:315px!important}' +
+    '@media (max-width:700px){' +
+      '.xs-hero .xs-inner{min-height:0;padding:28px 18px 64px;gap:8px}' +
+      '.xs-hero .xs-book{height:190px}.xs-hero .xs-book img{height:175px}' +
+      '.xs-hero .xs-book:before{width:120px;margin-left:-56px}' +
+      '.xs-hero .xs-bow{width:64px;height:64px}' +
+      '.xs-hero .xs-head .xs-big{font-size:4.6rem}' +
+      '.xs-hero .xs-rule{font-size:.78rem;letter-spacing:.16em}.xs-hero .xs-rule:before,.xs-hero .xs-rule:after{width:24px}' +
+      '.xs-hero .xs-until{font-size:1.15rem;margin:8px 0 18px}' +
+      '.xs-hero .xs-deco-l{width:200px!important;height:160px!important}' +
+      '.xs-hero .xs-deco-r{display:none}' +
+      '.xs-hero .xs-inner{padding-bottom:34px}' +
+      '.xs-hero .xs-bow{right:auto;left:50%;margin-left:28px;bottom:14px}' +
     '}' +
     // Festive touches: 45% OFF tag on English Bible covers
     '.xs-en .book-img-wrap,.xs-on .cat-card[href="english-bibles.html"] .cat-img-wrap{position:relative}' +
@@ -100,7 +128,7 @@
     '<defs><radialGradient id="xsGold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF6DD"/><stop offset=".45" stop-color="#D9B878"/><stop offset="1" stop-color="#8C6A2E"/></radialGradient></defs>';
 
   var leftDeco =
-    '<svg class="xs-deco" style="left:-46px;top:-44px;width:220px;height:176px" viewBox="0 0 300 240" aria-hidden="true">' + bauble +
+    '<svg class="xs-deco xs-deco-l" style="left:-46px;top:-44px;width:220px;height:176px" viewBox="0 0 300 240" aria-hidden="true">' + bauble +
       bough(0, 40, 18, 210, 3) + bough(10, 10, 52, 170, 5) + bough(-10, 120, -6, 150, 7) + berries(78, 76) +
     '</svg>';
   var rightDeco =
@@ -118,13 +146,10 @@
 
   // ── Content ──
   var shopHref = onEnglishPage ? '#catalogue' : 'english-bibles.html';
-  var deadline = now < ORDER_BY_UTC
-    ? '<span class="xs-deadline">Order by 5 Dec for delivery before Christmas</span>'
-    : '';
   var waText = encodeURIComponent("Hi, I'd like to order English Bibles in the 45% Christmas sale. Can you help with availability?");
 
   mount.innerHTML =
-    '<div class="xs-poster" role="region" aria-label="Christmas sale">' + leftDeco + rightDeco +
+    '<div class="xs-poster' + (isHero ? ' xs-hero' : '') + '" role="region" aria-label="Christmas sale">' + leftDeco + rightDeco +
       '<div class="xs-inner">' +
         '<div>' +
           '<p class="xs-eyebrow">Christmas Sale</p>' +
@@ -132,7 +157,6 @@
           '<p class="xs-rule">On all English Bibles</p>' +
           '<p class="xs-until">until Christmas 2026</p>' +
           '<a class="xs-btn" href="' + shopHref + '">Shop the sale &rarr;</a>' +
-          '<div>' + deadline + '</div>' +
           '<p class="xs-fine">KJV, NIV, NKJV, NASB, ESV &amp; more · Wholesale orders of ₹25,000+ · ' +
             '<a href="https://wa.me/919949475491?text=' + waText + '" target="_blank" rel="noopener" class="xs-wa">WhatsApp us</a></p>' +
         '</div>' +
