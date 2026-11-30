@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Bibles Wholesale India — 552 Titles, From ₹118 | Asha Books</title>
+  <title>English Bibles Wholesale India — 552 Titles, From ₹100 | Asha Books</title>
   <meta name="description" content="Buy English Bibles in bulk from India's trusted wholesale supplier. KJV, NIV, NKJV, NASB, ESV — pocket to giant print, leathersoft to hardcover. Min. order ₹25,000. 24-hour quote response. Serving churches, Bible colleges and mission organisations for 30+ years.">
   <meta name="keywords" content="wholesale English Bibles, bulk KJV Bible, NIV Bible wholesale, NKJV wholesale, study Bible bulk, leathersoft Bible wholesale, large print Bible bulk India">
   <link rel="canonical" href="https://www.ashabookswholesale.com/english-bibles.html">
@@ -357,6 +357,8 @@
       .book-card { break-inside: avoid; box-shadow: none; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="xmas-banner.js" defer></script>
 </head>
 <body>
 
@@ -385,6 +387,8 @@
     Wholesale discounted prices applicable for orders of ₹25,000 or more.&nbsp;&nbsp;|&nbsp;&nbsp;For any queries, please contact +91 9949475491
   </div>
 
+  <div id="xmasBanner" data-label="english" style="padding:16px 16px 0;"></div>
+
   <!-- ── Download Price List Strip ── -->
   <div style="background:#1a1a1a;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
     <span style="font-size:.84rem;color:rgba(255,255,255,.85);"><strong style="color:#fff;">Download our Wholesale Price List</strong> &nbsp;&mdash;&nbsp; <span style="color:rgba(255,255,255,.55);">552 English Bible titles with wholesale pricing — instant PDF</span></span>
@@ -401,6 +405,81 @@
         Whether you need <strong>KJV Bibles for a church anniversary gift</strong>, <strong>NIV Bibles for a Bible college intake</strong>, pocket Bibles for a mission trip, or large print Bibles for elderly members, we'll match you with the right edition at the right bulk price. Popular wholesale titles include the NIV Life Application Bible, KJV Personal Size Reference Bible, NKJV Study Bible, and ESV Classic Reference Bible.
       </p>
     </div>
+
+    <!-- ── Quick Quote ── -->
+    <style>
+      .qq-card { background: #FFF; border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+      .qq-head strong { display: block; font-size: .95rem; color: var(--dark); margin-bottom: 3px; }
+      .qq-head span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+      .qq-fields { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 10px; }
+      .qq-fields input { width: 100%; padding: 11px 13px; font-size: .88rem; font-family: inherit; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+      .qq-fields input:focus { border-color: var(--red); }
+      .qq-fields input.qq-err { border-color: var(--red); background: #FFF4F5; }
+      .qq-fields button { background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 11px 20px; font-size: .88rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+      .qq-fields button:hover { background: var(--red-dark); }
+      .qq-fields button:disabled { opacity: .6; cursor: default; }
+      .qq-alt { font-size: .78rem; color: var(--muted); margin-top: 10px; }
+      .qq-alt a { color: #1a7f45; font-weight: 700; text-decoration: none; }
+      .qq-success { display: none; background: #f0faf4; border: 1px solid #a8d5b5; border-radius: 10px; padding: 14px 16px; font-size: .86rem; color: #2d6a4f; line-height: 1.6; }
+      @media (max-width: 760px) { .qq-fields { grid-template-columns: 1fr; } .qq-fields button { padding: 13px; } }
+    </style>
+    <div class="qq-card">
+      <div id="qqFormWrap">
+        <div class="qq-head">
+          <strong>Get a wholesale quote within 24 hours</strong>
+          <span>No need to build a full list — just tell us roughly what you need and we'll reply on WhatsApp or by phone.</span>
+        </div>
+        <form id="qqForm" novalidate>
+          <div class="qq-fields">
+            <input type="text" id="qqName" placeholder="Your name" aria-label="Your name" autocomplete="name">
+            <input type="tel" id="qqPhone" placeholder="Phone / WhatsApp" aria-label="Phone or WhatsApp number" autocomplete="tel">
+            <input type="text" id="qqNeed" placeholder="e.g. 100 KJV Bibles for our church" aria-label="What do you need?">
+            <button type="submit" id="qqBtn">Get Quote &rarr;</button>
+          </div>
+        </form>
+        <p class="qq-alt">Prefer WhatsApp? <a href="https://wa.me/919949475491?text=Hi%2C+I%27m+interested+in+bulk+English+Bible+pricing.+Please+share+your+wholesale+rates." target="_blank" rel="noopener" onclick="if(typeof gtag!=='undefined')gtag('event','whatsapp_click',{event_category:'engagement',event_label:'quick_quote_english'})">Message us on +91 9949475491</a></p>
+      </div>
+      <div class="qq-success" id="qqSuccess">&#10003;&nbsp; <strong>Thank you!</strong> Our team will contact you within 24 hours with pricing and availability.</div>
+    </div>
+    <script>
+    (function () {
+      var SHEET = 'https://script.google.com/macros/s/AKfycbxR5bY0xMin1HC0U6LdX9febSBP3rMzAxc8q90MvaypLbM0gWzSXKllWYW_C9QpZSfi/exec';
+      var form = document.getElementById('qqForm');
+      var btn  = document.getElementById('qqBtn');
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var fields = ['qqName', 'qqPhone', 'qqNeed'].map(function (id) { return document.getElementById(id); });
+        var missing = fields.filter(function (f) { return !f.value.trim(); });
+        fields.forEach(function (f) { f.classList.toggle('qq-err', missing.indexOf(f) !== -1); });
+        if (missing.length) { missing[0].focus(); return; }
+
+        var name = fields[0].value.trim(), phone = fields[1].value.trim(), need = fields[2].value.trim();
+        var orderDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        var items = 'QUICK QUOTE [english-bibles]: ' + need;
+
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        try {
+          emailjs.init('bmSMC1DYj9ZV_N8fd');
+          await emailjs.send('service_6dv3lhe', 'template_rzsvyax', {
+            to_email: 'bened.john@gmail.com', customer_name: name, customer_phone: phone,
+            customer_email: '—', customer_address: '—', order_items: items,
+            order_total: 'N/A – Quote Request', order_date: orderDate,
+          });
+        } catch (_) {}
+        fetch(SHEET, { method: 'POST', body: JSON.stringify({ order_date: orderDate, customer_name: name, customer_phone: phone, customer_email: '—', customer_address: '—', order_items: items, order_total: 'N/A' }) }).catch(function () {});
+
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'quote_request', { event_category: 'lead', event_label: 'quick_quote_english' });
+          gtag('event', 'conversion', { 'send_to': 'AW-18461583454/NzXqCMyRq5wdEN7QleNE' });
+        }
+        document.getElementById('qqFormWrap').style.display = 'none';
+        document.getElementById('qqSuccess').style.display = 'block';
+      });
+    })();
+    </script>
     <div class="cat-controls">
       <div class="search-wrap">
         <label class="ctrl-label" for="catSearch">Search</label>
@@ -607,7 +686,7 @@
       <summary>What is the wholesale price of English Bibles in India?
         <svg class="eb-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
-      <p class="eb-faq-answer">Wholesale prices for English Bibles start from ₹118 per copy, depending on translation, size, and binding. Wholesale pricing applies to orders of ₹25,000 or more. Submit an enquiry and our team will respond with a firm price within 24 hours. You can also WhatsApp us at +91 9949475491 for a same-day quote.</p>
+      <p class="eb-faq-answer">Wholesale prices for English Bibles start from ₹100 per copy, depending on translation, size, and binding. Wholesale pricing applies to orders of ₹25,000 or more. Submit an enquiry and our team will respond with a firm price within 24 hours. You can also WhatsApp us at +91 9949475491 for a same-day quote.</p>
     </details>
 
     <details class="eb-faq-item">
@@ -645,6 +724,20 @@
       <p class="eb-faq-answer">Yes — we have supplied Bibles wholesale to customers in the UAE, Sri Lanka, Australia, New Zealand, and other countries with significant Indian Christian communities. Contact us to discuss international shipping options and pricing for your order.</p>
     </details>
 
+    <details class="eb-faq-item">
+      <summary>Can I order fewer English Bibles than the ₹25,000 minimum?
+        <svg class="eb-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <p class="eb-faq-answer">Yes. Smaller orders are welcome at retail price. Wholesale prices apply once your order total reaches ₹25,000, and you can mix translations, sizes and Indian Language Bibles in one order to get there.</p>
+    </details>
+
+    <details class="eb-faq-item">
+      <summary>How quickly are English Bible orders dispatched?
+        <svg class="eb-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <p class="eb-faq-answer">In-stock orders are dispatched within 2–3 working days of payment. The catalogue shows current stock for every title, and our team confirms availability with your quote.</p>
+    </details>
+
   </div>
 
   <!-- ── FAQ Schema ── -->
@@ -656,7 +749,7 @@
       {
         "@type": "Question",
         "name": "What is the wholesale price of English Bibles in India?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Wholesale prices for English Bibles start from ₹118 per copy, depending on translation, size, and binding. Wholesale pricing applies to orders of ₹25,000 or more. Submit an enquiry and our team will respond with a firm price within 24 hours." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Wholesale prices for English Bibles start from ₹100 per copy, depending on translation, size, and binding. Wholesale pricing applies to orders of ₹25,000 or more. Submit an enquiry and our team will respond with a firm price within 24 hours." }
       },
       {
         "@type": "Question",
@@ -682,6 +775,16 @@
         "@type": "Question",
         "name": "Does Asha Books supply English Bibles to customers outside India?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes — we have supplied Bibles wholesale to customers in the UAE, Sri Lanka, Australia, New Zealand, and other countries with significant Indian Christian communities." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I order fewer English Bibles than the ₹25,000 minimum?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Smaller orders are welcome at retail price. Wholesale prices apply once the order total reaches ₹25,000, and translations, sizes and Indian Language Bibles can be mixed in one order." }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly are English Bible orders dispatched?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In-stock English Bible orders are dispatched within 2–3 working days of payment. Stock availability is confirmed with every quote." }
       }
     ]
   }
@@ -763,7 +866,7 @@
   ]
 }
 </script>
-  <script src="products.js?v=20261130052926"></script>
+  <script src="products.js?v=20261130091038"></script>
   <script>
     (function () {
       const order = JSON.parse(localStorage.getItem('ashaOrder') || '{}');
