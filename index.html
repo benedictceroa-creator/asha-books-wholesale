@@ -40,37 +40,14 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg); color: var(--text);
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 48px 20px 36px;
+      --g: 20px;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 var(--g);
     }
 
-    .home-logo {
-      height: 64px; object-fit: contain; display: block; margin: 0 auto 10px;
-    }
 
-    .home-title {
-      font-size: 1.1rem; font-weight: 700; color: var(--dark);
-      text-align: center; margin-bottom: 4px;
-    }
 
-    .home-sub {
-      font-size: .9rem; color: var(--muted); text-align: center;
-      line-height: 1.7; max-width: 560px; margin-bottom: 0;
-    }
-    .home-sub strong {
-      display: block; font-size: 1.15rem; font-weight: 800;
-      color: var(--dark); margin-bottom: 10px;
-    }
-    .home-sub em {
-      display: block; margin-top: 10px;
-      font-style: normal; color: var(--red); font-weight: 600;
-    }
 
-    .divider {
-      width: 48px; height: 3px; background: var(--red);
-      border-radius: 2px; margin: 20px auto 36px;
-    }
 
     /* ── Category cards ─────────────────────────────── */
     .categories {
@@ -116,25 +93,12 @@
     }
 
     /* ── Footer ─────────────────────────────────────── */
-    .home-footer {
-      margin-top: 44px; text-align: center;
-    }
     .home-disclaimer {
       font-size: .76rem; color: var(--muted); line-height: 1.6;
     }
     .home-disclaimer span { margin: 0 8px; color: var(--border); }
 
     /* ── Who We Serve ─────────────────────────────── */
-    .serve-section {
-      width: 100%; max-width: 920px;
-      border-top: 1px solid var(--border);
-      padding-top: 44px; margin-top: 44px;
-    }
-    .serve-title {
-      font-size: .72rem; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .1em;
-      text-align: center; margin-bottom: 20px;
-    }
     .serve-grid {
       display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
     }
@@ -160,38 +124,8 @@
     }
 
     /* ── Trust Stats Strip ── */
-    .trust-strip {
-      display: flex; width: 100%; max-width: 640px;
-      background: var(--light); border: 1px solid var(--border);
-      border-radius: 16px; overflow: hidden;
-      margin-bottom: 40px;
-    }
-    .trust-stat {
-      flex: 1; padding: 20px 12px; text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .trust-stat:last-child { border-right: none; }
-    .trust-num {
-      display: block; font-size: 1.6rem; font-weight: 900;
-      color: var(--red); line-height: 1;
-    }
-    .trust-label {
-      display: block; margin-top: 6px;
-      font-size: .7rem; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .07em; line-height: 1.4;
-    }
 
     /* ── Testimonials ── */
-    .testimonials-section {
-      width: 100%; max-width: 920px;
-      border-top: 1px solid var(--border);
-      padding-top: 44px; margin-top: 44px;
-    }
-    .testimonials-title {
-      font-size: .72rem; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .1em;
-      text-align: center; margin-bottom: 20px;
-    }
     .testimonials-grid {
       display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
     }
@@ -220,16 +154,6 @@
     }
 
     /* ── FAQ Section ── */
-    .faq-section {
-      width: 100%; max-width: 700px;
-      border-top: 1px solid var(--border);
-      padding-top: 44px; margin-top: 44px;
-    }
-    .faq-title {
-      font-size: .72rem; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .1em;
-      text-align: center; margin-bottom: 20px;
-    }
     .faq-item {
       border: 1px solid var(--border);
       border-radius: 12px; margin-bottom: 10px;
@@ -322,19 +246,7 @@
     .exit-box p { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
 
     /* ── Quote Form ── */
-    .quote-section {
-      width: 100%; max-width: 680px;
-      border-top: 1px solid var(--border);
-      padding-top: 44px; margin-top: 44px;
-    }
-    .quote-title {
-      font-size: 1.15rem; font-weight: 800; color: var(--dark);
-      text-align: center; margin-bottom: 6px;
-    }
-    .quote-sub {
-      font-size: .84rem; color: var(--muted); text-align: center;
-      margin-bottom: 28px; line-height: 1.6;
-    }
+    .quote-section { width: 100%; max-width: 680px; margin-top: 80px; }
     .quote-form {
       display: flex; flex-direction: column; gap: 14px;
     }
@@ -381,11 +293,6 @@
     }
 
     /* ── Pricing Anchor ── */
-    .pricing-anchor {
-      font-size: .78rem; color: var(--muted); text-align: center;
-      margin-bottom: 28px; line-height: 1.8;
-    }
-    .pricing-anchor strong { color: var(--red); font-weight: 700; }
 
     /* ── Referral Banner ── */
     .referral-banner {
@@ -423,32 +330,22 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 28px 14px calc(80px + env(safe-area-inset-bottom, 0px)); }
+      body { --g: 14px; }
       .mobile-cta-bar { display: flex; }
       .wa-float { display: none; }
-      .home-logo { height: 52px; }
-      .home-title { font-size: 1rem; }
-      .home-sub { font-size: .84rem; }
-      .home-sub strong { font-size: 1rem; }
       .categories { gap: 14px; }
       .cat-card { min-width: 100%; max-width: 100%; flex-direction: row; border-radius: 12px; }
       .cat-img-wrap { width: 120px; min-width: 120px; aspect-ratio: 1/1; border-radius: 12px 0 0 12px; }
       .cat-body { padding: 14px 16px; }
       .cat-name { font-size: .92rem; }
       .home-disclaimer { font-size: .72rem; }
-      .serve-section { margin-top: 24px; padding-top: 24px; }
-      .serve-grid { gap: 8px; justify-content: flex-start; }
-      .serve-card { min-width: 0; max-width: none; flex: 0 0 auto; padding: 8px 14px 8px 10px; flex-direction: row; align-items: center; gap: 8px; border-radius: 20px; }
+      .serve-grid { gap: 8px; justify-content: center; }
+      .serve-card { display: flex; min-width: 0; max-width: none; flex: 0 0 auto; padding: 8px 14px 8px 10px; flex-direction: row; align-items: center; gap: 8px; border-radius: 20px; }
       .serve-icon { margin-bottom: 0; flex-shrink: 0; width: 32px; height: 32px; }
       .serve-name { font-size: .8rem; margin-bottom: 0; }
       .serve-list { display: none; }
-      .trust-strip { border-radius: 12px; }
-      .trust-num { font-size: 1.25rem; }
-      .trust-label { font-size: .65rem; }
-      .faq-section { margin-top: 28px; padding-top: 28px; }
       .faq-item summary { font-size: .83rem; padding: 15px 16px; }
       .faq-answer { padding: 0 16px 14px; font-size: .8rem; }
-      .testimonials-section { margin-top: 28px; padding-top: 28px; }
       .testimonials-grid {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -469,105 +366,227 @@
       .quote-field textarea,
       .quote-field select { font-size: 16px; }
     }
-  </style>
+  
+    /* ── Layout helpers ── */
+    .bleed { width: calc(100% + 2 * var(--g)); margin-left: calc(-1 * var(--g)); margin-right: calc(-1 * var(--g)); }
+    .section { width: 100%; max-width: 1160px; margin-top: 64px; }
+    section[id] { scroll-margin-top: 84px; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-eyebrow {
+      font-size: .72rem; font-weight: 700; color: var(--red);
+      text-transform: uppercase; letter-spacing: .16em; margin-bottom: 8px;
+    }
+    .sec-head h2, .about-text h2 {
+      font-size: 1.75rem; font-weight: 800; color: var(--dark); letter-spacing: -.01em; line-height: 1.2;
+    }
+    .sec-head p { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 10px auto 0; max-width: 560px; }
+    .sec-head .sec-eyebrow { font-size: .72rem; color: var(--red); margin: 0 0 8px; max-width: none; }
+    .serve-section, .faq-section, .testimonials-section { width: 100%; margin-top: 80px; }
+    .serve-section, .testimonials-section { max-width: 920px; }
+    .faq-section { max-width: 700px; }
+
+    /* ── Header ── */
+    .home-header {
+      position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+    }
+    .home-header-inner {
+      max-width: 1160px; margin: 0 auto; padding: 10px var(--g);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hh-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .hh-logo { height: 46px; display: block; }
+    .hh-divider { width: 1px; height: 32px; background: var(--border); }
+    .hh-title { font-size: .95rem; font-weight: 700; color: var(--dark); }
+    .hh-sub { display: block; font-size: .74rem; color: var(--muted); }
+    .hh-nav { display: flex; align-items: center; gap: 4px; }
+    .hh-nav a {
+      font-size: .84rem; font-weight: 600; color: var(--muted); text-decoration: none;
+      padding: 8px 13px; border-radius: 7px; transition: background .15s, color .15s;
+    }
+    .hh-nav a:hover { background: var(--light); color: var(--dark); }
+    .hh-nav a.hh-cta { background: var(--red); color: #fff; margin-left: 8px; padding: 9px 18px; }
+    .hh-nav a.hh-cta:hover { background: var(--red-dark); }
+    .referral-banner { margin-top: 20px; }
+
+    /* ── About band ── */
+    .about-band { background: #FAF7F2; border-top: 1px solid #EFE7DA; border-bottom: 1px solid #EFE7DA; margin-top: 80px; padding: 72px var(--g) 56px; }
+    .about {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center;
+    }
+    .about-text h2 { font-size: 2rem; margin-bottom: 16px; }
+    .about-text p { font-size: .98rem; color: #555; line-height: 1.75; max-width: 520px; }
+    .about-text .sec-eyebrow { font-size: .72rem; color: var(--red); margin-bottom: 10px; }
+    .about-text .about-promise { color: var(--red); font-weight: 700; margin-top: 14px; }
+    .about-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn-red, .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 8px; font-size: .9rem; font-weight: 700; text-decoration: none;
+      transition: background .18s, color .18s;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-wa { border: 1.5px solid #25D366; color: #1a7f45; background: #fff; }
+    .btn-wa:hover { background: #25D366; color: #fff; }
+    .about-card {
+      background: #fff; border: 1px solid #EADFCF; border-radius: 16px; padding: 22px 26px 8px;
+      box-shadow: 0 8px 28px rgba(90,60,20,.06);
+    }
+    .about-card-title {
+      font-size: .72rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px;
+    }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 15px 0; border-bottom: 1px solid var(--border); font-size: .92rem; color: var(--text);
+    }
+    .price-row:last-child { border-bottom: 0; }
+    .price-row strong { color: var(--red); font-weight: 800; white-space: nowrap; }
+    .about-stats {
+      max-width: 1160px; margin: 56px auto 0; padding-top: 36px; border-top: 1px solid #E8DECF;
+      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+    }
+    .about-stats > div + div { border-left: 1px solid #E8DECF; }
+    .trust-num { display: block; font-size: 2.2rem; font-weight: 900; color: var(--red); line-height: 1; }
+    .trust-label {
+      display: block; margin-top: 8px; font-size: .72rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+
+    /* ── Quote extras ── */
+    .intl-note { margin-top: 22px; text-align: center; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    .intl-note a { color: var(--dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--border); }
+
+    /* ── Footer ── */
+    .site-footer { background: #1A1A1A; color: rgba(255,255,255,.65); margin-top: 88px; padding: 48px var(--g) 28px; }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 36px;
+    }
+    .footer-inner p { font-size: .84rem; line-height: 1.7; max-width: 380px; }
+    .footer-inner .footer-brand { color: #fff; font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
+    .footer-inner .footer-head { color: #fff; font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
+    .footer-inner a { display: block; color: rgba(255,255,255,.75); text-decoration: none; font-size: .86rem; padding: 4px 0; }
+    .footer-inner a:hover { color: #fff; }
+    .site-footer .home-disclaimer {
+      max-width: 1160px; margin: 36px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.45); text-align: center; font-size: .76rem;
+    }
+
+    @media (max-width: 860px) {
+      .hh-nav a:not(.hh-cta) { display: none; }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .hh-logo { height: 38px; }
+      .hh-sub, .hh-divider, .hh-title { display: none; }
+      .section { margin-top: 44px; }
+      .sec-head { margin-bottom: 20px; }
+      .sec-head h2 { font-size: 1.35rem; }
+      .serve-section, .faq-section, .testimonials-section, .quote-section { margin-top: 52px; }
+      .about-band { margin-top: 52px; padding: 44px var(--g) 36px; }
+      .about-text h2 { font-size: 1.5rem; }
+      .about-text p { font-size: .9rem; }
+      .about-ctas a { flex: 1 1 100%; }
+      .about-card { padding: 16px 18px 4px; }
+      .price-row { font-size: .86rem; padding: 13px 0; }
+      .about-stats { margin-top: 36px; padding-top: 26px; }
+      .trust-num { font-size: 1.5rem; }
+      .trust-label { font-size: .64rem; }
+      .site-footer { margin-top: 56px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-inner > div:first-child { grid-column: 1 / -1; }
+    }
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="products.js?v=20261130091038"></script>
   <script src="xmas-banner.js" defer></script>
 </head>
 <body>
 
+  <!-- ── Header ── -->
+  <header class="home-header bleed">
+    <div class="home-header-inner">
+      <a href="index.html" class="hh-brand">
+        <img src="ashabookslogo.JPG" alt="Asha Books" class="hh-logo">
+        <span class="hh-divider"></span>
+        <span>
+          <h1 class="hh-title">Asha Books Wholesale</h1>
+          <span class="hh-sub">Bibles &amp; Christian Literature</span>
+        </span>
+      </a>
+      <nav class="hh-nav">
+        <a href="english-bibles.html">English Bibles</a>
+        <a href="indian-bibles.html">Indian Bibles</a>
+        <a href="tshirts.html">T-Shirts</a>
+        <a href="home-decor.html">Home Decor</a>
+        <a href="#quoteSection" class="hh-cta">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
   <!-- ── Referral Banner (shown when coming from ashabooks.com) ── -->
   <div class="referral-banner" id="referralBanner">
     <strong>Welcome from Asha Books!</strong> You're browsing our wholesale portal — get bulk pricing on Bibles and Christian literature for your church, college or organisation.
   </div>
 
-  <img src="ashabookslogo.JPG" alt="Asha Books" class="home-logo">
-  <h1 class="home-title">Asha Books Wholesale</h1>
+  <div id="xmasBanner" class="bleed" data-label="home" data-variant="hero"></div>
 
-  <div id="xmasBanner" data-label="home" data-variant="hero" style="width:calc(100% + 40px);margin:20px -20px 32px;"></div>
-
-  <p class="home-sub">
-    <strong>Looking to buy Bibles in Bulk?</strong>
-    Our experienced team has serviced Churches, Bible Colleges, Christian Bookstores, Mission Organisations and Corporate Gifting for over 30 years.
-    <em>Let us know what you need and we will offer you our lowest Wholesale pricing!</em>
-  </p>
-  <div class="divider"></div>
-
-  <p class="pricing-anchor">English Bibles from <strong>₹100/copy</strong> &nbsp;&middot;&nbsp; 10% off Indian Language Bibles &nbsp;&middot;&nbsp; 25% off Apparel &nbsp;&middot;&nbsp; Min. order ₹25,000</p>
-
-  <!-- ── Trust Stats Strip ── -->
-  <div class="trust-strip">
-    <div class="trust-stat">
-      <span class="trust-num">30+</span>
-      <span class="trust-label">Years in Business</span>
+  <!-- ── Shop by Category ── -->
+  <section class="section" id="categories">
+    <div class="sec-head">
+      <p class="sec-eyebrow">Catalogue</p>
+      <h2>Shop by category</h2>
     </div>
-    <div class="trust-stat">
-      <span class="trust-num">10+</span>
-      <span class="trust-label">Bible Languages</span>
+    <div class="categories">
+
+      <a href="english-bibles.html" class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="covers/9780310094067.jpg" alt="English Bibles wholesale India">
+        </div>
+        <div class="cat-body">
+          <p class="cat-name">English Bibles</p>
+          <p class="cat-desc">KJV, NIV, NKJV, NASB, ESV — 496 titles, bulk wholesale pricing for churches and Bible colleges</p>
+          <span class="cat-arrow">Browse English Bibles &#8594;</span>
+        </div>
+      </a>
+
+      <a href="indian-bibles.html" class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="indian-bibles-cover.jpg" alt="Indian Language Bibles wholesale — Telugu, Tamil, Hindi" style="object-position: center top;">
+        </div>
+        <div class="cat-body">
+          <p class="cat-name">Indian Language Bibles</p>
+          <p class="cat-desc">Telugu, Tamil, Hindi, Assamese and more — 10% wholesale discount on bulk orders</p>
+          <span class="cat-arrow">Browse Indian Language Bibles &#8594;</span>
+        </div>
+      </a>
+
+      <a href="tshirts.html" class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0406/1629/6616/files/ABApparelWebsite-06.jpg?v=1780253413" alt="Christian faith-inspired T-shirts wholesale">
+        </div>
+        <div class="cat-body">
+          <p class="cat-name">T-Shirts</p>
+          <p class="cat-desc">Shop For Asha faith-inspired apparel — Box Fit &amp; Crew Neck, 25% wholesale discount</p>
+          <span class="cat-arrow">Browse Christian Apparel &#8594;</span>
+        </div>
+      </a>
+
+      <a href="home-decor.html" class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://cdn.shopify.com/s/files/1/0406/1629/6616/files/ABFRAMES-09_1.jpg?v=1776688103" alt="Christian home decor wholesale — Bible verse frames">
+        </div>
+        <div class="cat-body">
+          <p class="cat-name">Home Decor</p>
+          <p class="cat-desc">Minimalist Bible verse frames &amp; wall art — scripture-inspired Christian decor, wholesale pricing</p>
+          <span class="cat-arrow">Browse Christian Decor &#8594;</span>
+        </div>
+      </a>
+
     </div>
-    <div class="trust-stat">
-      <span class="trust-num">24hr</span>
-      <span class="trust-label">Quote Response</span>
-    </div>
-  </div>
-
-  <div class="categories">
-
-    <a href="english-bibles.html" class="cat-card">
-      <div class="cat-img-wrap">
-        <img src="covers/9780310094067.jpg" alt="English Bibles wholesale India">
-      </div>
-      <div class="cat-body">
-        <p class="cat-name">English Bibles</p>
-        <p class="cat-desc">KJV, NIV, NKJV, NASB, ESV — 496 titles, bulk wholesale pricing for churches and Bible colleges</p>
-        <span class="cat-arrow">Browse English Bibles &#8594;</span>
-      </div>
-    </a>
-
-    <a href="indian-bibles.html" class="cat-card">
-      <div class="cat-img-wrap">
-        <img src="indian-bibles-cover.jpg" alt="Indian Language Bibles wholesale — Telugu, Tamil, Hindi" style="object-position: center top;">
-      </div>
-      <div class="cat-body">
-        <p class="cat-name">Indian Language Bibles</p>
-        <p class="cat-desc">Telugu, Tamil, Hindi, Assamese and more — 10% wholesale discount on bulk orders</p>
-        <span class="cat-arrow">Browse Indian Language Bibles &#8594;</span>
-      </div>
-    </a>
-
-    <a href="tshirts.html" class="cat-card">
-      <div class="cat-img-wrap">
-        <img src="https://cdn.shopify.com/s/files/1/0406/1629/6616/files/ABApparelWebsite-06.jpg?v=1780253413" alt="Christian faith-inspired T-shirts wholesale">
-      </div>
-      <div class="cat-body">
-        <p class="cat-name">T-Shirts</p>
-        <p class="cat-desc">Shop For Asha faith-inspired apparel — Box Fit &amp; Crew Neck, 25% wholesale discount</p>
-        <span class="cat-arrow">Browse Christian Apparel &#8594;</span>
-      </div>
-    </a>
-
-    <a href="home-decor.html" class="cat-card">
-      <div class="cat-img-wrap">
-        <img src="https://cdn.shopify.com/s/files/1/0406/1629/6616/files/ABFRAMES-09_1.jpg?v=1776688103" alt="Christian home decor wholesale — Bible verse frames">
-      </div>
-      <div class="cat-body">
-        <p class="cat-name">Home Decor</p>
-        <p class="cat-desc">Minimalist Bible verse frames &amp; wall art — scripture-inspired Christian decor, wholesale pricing</p>
-        <span class="cat-arrow">Browse Christian Decor &#8594;</span>
-      </div>
-    </a>
-
-  </div>
-
-  <!-- ── International Banner ── -->
-  <div id="intlBanner" style="width:100%;max-width:1160px;background:#f0f7ff;border:1px solid #c2d9f5;border-radius:14px;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;">
-    <span style="font-size:1.4rem;">🌍</span>
-    <div style="flex:1;min-width:200px;">
-      <strong style="display:block;font-size:.9rem;font-weight:800;color:#1a1a1a;margin-bottom:3px;">Ordering from the UAE, USA or Australia?</strong>
-      <span style="font-size:.82rem;color:#555;">We ship internationally to Indian churches and ministries worldwide.</span>
-    </div>
-    <a href="international.html" style="background:#1a1a1a;color:#fff;border-radius:8px;padding:10px 20px;font-size:.84rem;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background .18s;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">International orders &rarr;</a>
-  </div>
+  </section>
 
   <!-- ── Download Price List Strip ── -->
   <div class="dl-strip">
@@ -578,10 +597,140 @@
     <button class="dl-btn" id="dlStripBtn">Download Price List &rarr;</button>
   </div>
 
+  <!-- ── About Us ── -->
+  <section class="about-band bleed" id="about">
+    <div class="about">
+      <div class="about-text">
+        <p class="sec-eyebrow">About us</p>
+        <h2>Looking to buy Bibles in bulk?</h2>
+        <p>Our experienced team has served churches, Bible colleges, Christian bookstores, mission organisations and corporate gifting clients for over 30 years.</p>
+        <p class="about-promise">Let us know what you need and we will offer you our lowest wholesale pricing.</p>
+        <div class="about-ctas">
+          <a href="#quoteSection" class="btn-red">Request a quote &rarr;</a>
+          <a href="https://wa.me/919949475491" target="_blank" rel="noopener" class="btn-wa" onclick="if(typeof gtag!=='undefined')gtag('event','whatsapp_click',{event_category:'engagement',event_label:'about_home'})">WhatsApp +91 9949475491</a>
+        </div>
+      </div>
+      <div class="about-card">
+        <p class="about-card-title">Wholesale pricing</p>
+        <div class="price-row"><span>English Bibles</span><strong>from ₹100/copy</strong></div>
+        <div class="price-row"><span>Indian Language Bibles</span><strong>10% off</strong></div>
+        <div class="price-row"><span>Faith-inspired apparel</span><strong>25% off</strong></div>
+        <div class="price-row"><span>Minimum wholesale order</span><strong>₹25,000</strong></div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div><span class="trust-num">30+</span><span class="trust-label">Years in business</span></div>
+      <div><span class="trust-num">10+</span><span class="trust-label">Bible languages</span></div>
+      <div><span class="trust-num">24hr</span><span class="trust-label">Quote response</span></div>
+    </div>
+  </section>
+
+  <!-- ── Who We Serve ── -->
+  <div class="serve-section">
+    <div class="sec-head">
+      <p class="sec-eyebrow">Who we serve</p>
+      <h2>Bibles for every kind of ministry</h2>
+    </div>
+    <div class="serve-grid">
+
+      <div class="serve-card">
+        <div class="serve-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v6M9 5h6"/>
+            <path d="M4 20v-8l8-6 8 6v8H4z"/>
+            <path d="M9 20v-5h6v5"/>
+          </svg>
+        </div>
+        <p class="serve-name">Churches</p>
+        <ul class="serve-list">
+          <li>Outreach Bibles for Sunday distribution</li>
+          <li>Pocket Bibles for mission trips</li>
+          <li>Standard KJV / NIV for congregation gifts</li>
+          <li>Large Print Bibles for elderly members</li>
+        </ul>
+      </div>
+
+      <div class="serve-card">
+        <div class="serve-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/>
+            <path d="M4 19.5V21h16"/>
+          </svg>
+        </div>
+        <p class="serve-name">Bible Colleges</p>
+        <ul class="serve-list">
+          <li>Course Bible sets for incoming students</li>
+          <li>Study Bibles &amp; Reference Bibles for academics</li>
+          <li>Thinline editions for daily carry</li>
+          <li>Indian Language Bibles for vernacular ministry</li>
+        </ul>
+      </div>
+
+      <div class="serve-card">
+        <div class="serve-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V6l-3-4z"/>
+            <path d="M4 10v10h16V10"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <p class="serve-name">Christian Bookstores</p>
+        <ul class="serve-list">
+          <li>Full range of translations &amp; bindings to stock</li>
+          <li>Journaling, Devotional &amp; Family Bibles</li>
+          <li>Telugu, Tamil, Hindi &amp; other Indian Language Bibles</li>
+          <li>Faith-inspired apparel &amp; home decor</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Testimonials ── -->
+  <div class="testimonials-section">
+    <div class="sec-head">
+      <p class="sec-eyebrow">Testimonials</p>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-mark">"</div>
+        <p class="testimonial-text">I received the Bible in very good condition. I'm so happy with my purchase! Thank you for providing Bibles at such affordable prices. May God bless the work you do and expand your ministry. I would definitely recommend Asha Books to others.</p>
+        <div class="testimonial-author">
+          <p class="testimonial-name">Verified Customer</p>
+          <p class="testimonial-org">Medak, Telangana</p>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-mark">"</div>
+        <p class="testimonial-text">Ordered Our Daily Bread from Asha Books and I'm genuinely impressed — great service, careful packaging, and such a lovely read to add to my shelf.</p>
+        <div class="testimonial-author">
+          <p class="testimonial-name">Verified Customer</p>
+          <p class="testimonial-org">Lucknow, Uttar Pradesh</p>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-mark">"</div>
+        <p class="testimonial-text">Received my order earlier than expected. Thank you for the excellent service. God bless you and the wonderful ministry you are involved in. Thanks once again.</p>
+        <div class="testimonial-author">
+          <p class="testimonial-name">Verified Customer</p>
+          <p class="testimonial-org">Mumbai, Maharashtra</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ── Request a Wholesale Quote ── -->
-  <div class="quote-section" id="quoteSection">
-    <p class="quote-title">Request a Wholesale Quote</p>
-    <p class="quote-sub">Tell us what you need — our team will respond within 24 hours with pricing and availability.</p>
+  <section class="quote-section" id="quoteSection">
+    <div class="sec-head">
+      <p class="sec-eyebrow">Get a quote</p>
+      <h2>Request a wholesale quote</h2>
+      <p>Tell us what you need. Our team will respond within 24 hours with pricing and availability.</p>
+    </div>
 
     <div id="quoteFormWrap">
       <form class="quote-form" id="quoteForm" novalidate>
@@ -639,69 +788,15 @@
       <h3>Quote Request Received!</h3>
       <p>Thank you — our team will be in touch within 24 hours.<br>You can also reach us on WhatsApp at +91 9949475491.</p>
     </div>
-  </div>
-
-  <!-- ── Who We Serve ── -->
-  <div class="serve-section">
-    <p class="serve-title">Who We Serve</p>
-    <div class="serve-grid">
-
-      <div class="serve-card">
-        <div class="serve-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v6M9 5h6"/>
-            <path d="M4 20v-8l8-6 8 6v8H4z"/>
-            <path d="M9 20v-5h6v5"/>
-          </svg>
-        </div>
-        <p class="serve-name">Churches</p>
-        <ul class="serve-list">
-          <li>Outreach Bibles for Sunday distribution</li>
-          <li>Pocket Bibles for mission trips</li>
-          <li>Standard KJV / NIV for congregation gifts</li>
-          <li>Large Print Bibles for elderly members</li>
-        </ul>
-      </div>
-
-      <div class="serve-card">
-        <div class="serve-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/>
-            <path d="M4 19.5V21h16"/>
-          </svg>
-        </div>
-        <p class="serve-name">Bible Colleges</p>
-        <ul class="serve-list">
-          <li>Course Bible sets for incoming students</li>
-          <li>Study Bibles &amp; Reference Bibles for academics</li>
-          <li>Thinline editions for daily carry</li>
-          <li>Indian Language Bibles for vernacular ministry</li>
-        </ul>
-      </div>
-
-      <div class="serve-card">
-        <div class="serve-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V6l-3-4z"/>
-            <path d="M4 10v10h16V10"/>
-            <path d="M9 21v-6h6v6"/>
-          </svg>
-        </div>
-        <p class="serve-name">Christian Bookstores</p>
-        <ul class="serve-list">
-          <li>Full range of translations &amp; bindings to stock</li>
-          <li>Journaling, Devotional &amp; Family Bibles</li>
-          <li>Telugu, Tamil, Hindi &amp; other Indian Language Bibles</li>
-          <li>Faith-inspired apparel &amp; home decor</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
+    <p class="intl-note">&#127757;&nbsp; Ordering from the UAE, USA or Australia? We ship to Indian churches and ministries worldwide. <a href="international.html">International orders &rarr;</a></p>
+  </section>
 
   <!-- ── FAQ Section ── -->
   <div class="faq-section">
-    <p class="faq-title">Frequently Asked Questions</p>
+    <div class="sec-head">
+      <p class="sec-eyebrow">FAQ</p>
+      <h2>Frequently asked questions</h2>
+    </div>
 
     <details class="faq-item">
       <summary>
@@ -769,48 +864,30 @@
 
   </div>
 
-  <!-- ── Testimonials ── -->
-  <div class="testimonials-section">
-    <p class="testimonials-title">What Our Customers Say</p>
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">I received the Bible in very good condition. I'm so happy with my purchase! Thank you for providing Bibles at such affordable prices. May God bless the work you do and expand your ministry. I would definitely recommend Asha Books to others.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Medak, Telangana</p>
-        </div>
+  <!-- ── Footer ── -->
+  <footer class="site-footer bleed">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Asha Books Wholesale</p>
+        <p>Bibles and Christian literature in bulk for churches, Bible colleges, bookstores and ministries for over 30 years.</p>
       </div>
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">Ordered Our Daily Bread from Asha Books and I'm genuinely impressed — great service, careful packaging, and such a lovely read to add to my shelf.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Lucknow, Uttar Pradesh</p>
-        </div>
+      <div>
+        <p class="footer-head">Shop</p>
+        <a href="english-bibles.html">English Bibles</a>
+        <a href="indian-bibles.html">Indian Language Bibles</a>
+        <a href="tshirts.html">T-Shirts</a>
+        <a href="home-decor.html">Home Decor</a>
       </div>
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">Received my order earlier than expected. Thank you for the excellent service. God bless you and the wonderful ministry you are involved in. Thanks once again.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Mumbai, Maharashtra</p>
-        </div>
+      <div>
+        <p class="footer-head">Contact</p>
+        <a href="tel:+919949475491">+91 9949475491</a>
+        <a href="https://wa.me/919949475491" target="_blank" rel="noopener">WhatsApp us</a>
+        <a href="#quoteSection">Request a quote</a>
+        <a href="international.html">International orders</a>
       </div>
-
     </div>
-  </div>
-
-  <div class="home-footer">
-    <p class="home-disclaimer">
-      Wholesale discounted prices applicable for orders of ₹25,000 or more.
-      <span>|</span>
-      For any queries, please contact +91 9949475491
-    </p>
-  </div>
+    <p class="home-disclaimer">Wholesale discounted prices applicable for orders of ₹25,000 or more.</p>
+  </footer>
 
 
 <script type="application/ld+json">
@@ -1220,24 +1297,6 @@
       success.style.display = 'block';
       loadPDFLibs(function() { generatePriceListPDF(); closePopup(); formWrap.style.display = ''; success.style.display = ''; form.reset(); });
     });
-  })();
-
-  // ── Mobile page reorder ────────────────────────────────────
-  (function() {
-    if (window.innerWidth > 640) return;
-    var categories   = document.querySelector('.categories');
-    var quoteSection = document.getElementById('quoteSection');
-    var intlBanner   = document.getElementById('intlBanner');
-    var dlStrip      = document.querySelector('.dl-strip');
-    var footer       = document.querySelector('.home-footer');
-
-    // 1. Quote form directly after categories
-    if (categories && quoteSection) {
-      categories.parentNode.insertBefore(quoteSection, categories.nextSibling);
-    }
-    // 2. International banner + download strip before footer (secondary CTAs)
-    if (footer && intlBanner) footer.parentNode.insertBefore(intlBanner, footer);
-    if (footer && dlStrip)    footer.parentNode.insertBefore(dlStrip, footer);
   })();
 
   // ── Referral banner: show when coming from ashabooks.com ──
