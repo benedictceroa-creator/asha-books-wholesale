@@ -409,6 +409,62 @@
     .hh-nav a.hh-cta:hover { background: var(--red-dark); }
     .referral-banner { margin-top: 20px; }
 
+    /* ── Hero ── */
+    .hero {
+      position: relative; overflow: hidden; background: #FAF7F2;
+      background-image: radial-gradient(ellipse at 28% 40%, #fff 0%, rgba(255,255,255,0) 58%),
+                        radial-gradient(circle at 82% 30%, rgba(200,32,53,.07), rgba(200,32,53,0) 45%);
+      border-bottom: 1px solid #EFE7DA;
+    }
+    .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--red), #B08D4A, var(--red)); }
+    .hero-inner {
+      max-width: 1160px; margin: 0 auto; padding: 64px var(--g) 60px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+    }
+    .hero-eyebrow { font-size: .76rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .2em; margin-bottom: 14px; }
+    .hero h2 {
+      font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: var(--dark);
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.08; letter-spacing: -.015em; margin-bottom: 18px;
+    }
+    .hero h2 em { font-style: italic; color: var(--red); }
+    .hero-lead { font-size: 1.05rem; color: #555; line-height: 1.7; max-width: 540px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-ctas .btn-red, .hero-ctas .btn-wa { padding: 14px 26px; font-size: .95rem; }
+    .hero-ctas .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 8px;
+      font-size: .95rem; font-weight: 700; text-decoration: none; color: var(--dark); background: #fff;
+      border: 1.5px solid var(--dark); transition: background .18s, color .18s;
+    }
+    .hero-ctas .btn-ghost:hover { background: var(--dark); color: #fff; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; list-style: none; }
+    .hero-points li { font-size: .84rem; color: #555; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .hero-points li:before { content: "✓"; color: var(--red); font-weight: 900; }
+    .hero-art { position: relative; height: 380px; }
+    .hero-art img { position: absolute; width: auto; mix-blend-mode: multiply; }
+    .hero-art .hb-back { height: 300px; left: 4%; top: 18px; transform: rotate(-9deg); }
+    .hero-art .hb-front { height: 330px; right: 6%; top: 26px; transform: rotate(6deg); }
+    .hero-art:after {
+      content: ""; position: absolute; left: 12%; right: 10%; bottom: 6px; height: 30px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(70,30,15,.22), rgba(70,30,15,0) 70%);
+    }
+    .hero-tag {
+      position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2;
+      background: #fff; border: 1px solid #EADFCF; border-radius: 12px; padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(90,60,20,.10); text-align: center; white-space: nowrap;
+    }
+    .hero-tag strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--red); line-height: 1.1; }
+    .hero-tag span { font-size: .68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    @media (max-width: 760px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 8px; padding: 28px var(--g) 40px; }
+      .hero-art { order: -1; height: 210px; }
+      .hero-art .hb-back { height: 170px; left: 14%; top: 8px; }
+      .hero-art .hb-front { height: 186px; right: 14%; top: 10px; }
+      .hero-tag { bottom: 4px; padding: 7px 12px; }
+      .hero-tag strong { font-size: 1.05rem; }
+      .hero-lead { font-size: .97rem; }
+      .hero-ctas .btn-red, .hero-ctas .btn-ghost { flex: 1 1 100%; }
+    }
+
     /* ── About band ── */
     .about-band { background: #FAF7F2; border-top: 1px solid #EFE7DA; border-bottom: 1px solid #EFE7DA; margin-top: 80px; padding: 72px var(--g) 56px; }
     .about {
@@ -529,6 +585,31 @@
   <div class="referral-banner" id="referralBanner">
     <strong>Welcome from Asha Books!</strong> You're browsing our wholesale portal — get bulk pricing on Bibles and Christian literature for your church, college or organisation.
   </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero bleed" id="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Wholesale Bibles &amp; Christian literature</p>
+        <h2>Bibles in bulk for your <em>church, college or bookshop</em></h2>
+        <p class="hero-lead">Browse 496 English Bible titles and Bibles in 10+ Indian languages at wholesale prices. Pick your titles online and send your order list, or ask us for a quote.</p>
+        <div class="hero-ctas">
+          <a href="english-bibles.html" class="btn-red">Browse the catalogue &rarr;</a>
+          <a href="#quoteSection" class="btn-ghost">Request a quote</a>
+        </div>
+        <ul class="hero-points">
+          <li>30+ years supplying Bibles</li>
+          <li>Quotes within 24 hours</li>
+          <li>In-stock orders dispatched in 2–3 working days</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="covers/9780310429401.jpg" alt="" class="hb-back">
+        <img src="covers/9780718098056.jpg" alt="" class="hb-front">
+        <div class="hero-tag"><strong>from ₹118</strong><span>per copy, wholesale</span></div>
+      </div>
+    </div>
+  </section>
 
 
   <!-- ── Shop by Category ── -->
