@@ -88,6 +88,27 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .jump-links a { font-size: .8rem; font-weight: 700; color: var(--dark); text-decoration: none; padding: 7px 14px; border-radius: 20px; background: var(--light); border: 1px solid var(--border); }
 .jump-links a:hover { border-color: var(--red); color: var(--red); }
 
+/* Occasion gift cards (churches) */
+.gift-group { margin-top: 36px; scroll-margin-top: 84px; }
+.gift-group:first-of-type { margin-top: 8px; }
+.gift-group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.gift-group-title { font-size: 1.1rem; font-weight: 800; color: var(--dark); }
+.gift-group-sub { font-size: .85rem; color: var(--muted); }
+.gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gift-card { display: flex; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; transition: border-color .18s, box-shadow .18s; }
+.gift-card:hover { border-color: #e8b4bc; box-shadow: 0 8px 22px rgba(90,60,20,.06); }
+.gift-card img { width: 84px; height: 112px; object-fit: contain; flex-shrink: 0; background: var(--cream); border-radius: 10px; padding: 6px; mix-blend-mode: multiply; }
+.gift-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.gift-body .set-for { margin-bottom: 2px; font-size: .66rem; }
+.gift-name { font-size: 1rem; font-weight: 800; color: var(--dark); }
+.gift-title { font-size: .76rem; color: var(--text); line-height: 1.45; margin-top: 4px; }
+.gift-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+.gift-price { margin-top: auto; padding-top: 10px; }
+.gift-price span:first-child { font-size: 1.2rem; font-weight: 900; color: var(--red); }
+.gift-link { margin-top: 6px; font-size: .84rem; font-weight: 700; color: var(--red); text-decoration: none; }
+.gift-link:hover { text-decoration: underline; }
+section[id], .gift-group { scroll-margin-top: 84px; }
+
 /* Single-title tiles (VBS tiers) */
 .tier { margin-top: 28px; }
 .tier-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
@@ -154,6 +175,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .mob-cta .m-wa { background: #25D366; }
 .mob-cta .m-quote { background: var(--red); }
 
+@media (max-width: 960px) {
+  .gift-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 860px) {
   .nav-link { display: none; }
   .info-band { grid-template-columns: 1fr; gap: 16px; }
@@ -184,6 +208,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   .set-covers img { height: 146px; }
   .set-covers img + img { height: 128px; }
   .title-grid { grid-template-columns: 1fr; }
+  .gift-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gift-group-head { display: block; }
+  .gift-group-sub { margin-top: 4px; }
   .quote-card { padding: 20px 16px; }
   .quote-row { flex-direction: column; }
   .quote-submit { width: 100%; align-self: stretch; }
