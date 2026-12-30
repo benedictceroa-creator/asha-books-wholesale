@@ -514,6 +514,66 @@
     .intl-note { margin-top: 22px; text-align: center; font-size: .82rem; color: var(--muted); line-height: 1.6; }
     .intl-note a { color: var(--dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--border); }
 
+    /* ── Visit us ── */
+    .visit-section { width: 100%; max-width: 1160px; margin-top: 80px; }
+    .visit-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: stretch; }
+    .visit-video {
+      position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer;
+      border-radius: 16px; overflow: hidden; background: #1A1A1A; font: inherit;
+    }
+    .visit-video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .visit-video:hover img { transform: scale(1.03); }
+    .visit-video:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.62)); }
+    .visit-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1;
+      width: 76px; height: 76px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transition: transform .18s, background .18s;
+    }
+    .visit-video:hover .visit-play { transform: translate(-50%, -50%) scale(1.07); background: var(--red-dark); }
+    .visit-play svg { width: 30px; height: 30px; margin-left: 4px; fill: #fff; }
+    .visit-video-label {
+      position: absolute; left: 22px; bottom: 18px; right: 22px; z-index: 1; text-align: left; color: #fff;
+    }
+    .visit-video-label strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    .visit-video-label span { font-size: .8rem; opacity: .85; }
+    .visit-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .visit-video.playing { cursor: default; }
+    .visit-video.playing:after { display: none; }
+    .visit-card {
+      background: #FAF7F2; border: 1px solid #EADFCF; border-radius: 16px; padding: 28px 26px;
+      display: flex; flex-direction: column;
+    }
+    .visit-card .sec-eyebrow { margin-bottom: 12px; }
+    .visit-card address { font-style: normal; font-size: 1rem; line-height: 1.65; color: var(--text); }
+    .visit-card address strong { display: block; font-size: 1.15rem; color: var(--dark); margin-bottom: 2px; }
+    .visit-rows { margin: 20px 0 22px; border-top: 1px solid #E8DECF; }
+    .visit-row { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #E8DECF; font-size: .9rem; }
+    .visit-row span { color: var(--muted); }
+    .visit-row strong, .visit-row a { color: var(--dark); font-weight: 700; text-decoration: none; text-align: right; }
+    .visit-row a:hover { color: var(--red); }
+    .visit-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+    .visit-ctas a { flex: 1 1 140px; }
+    .visit-note { font-size: .8rem; color: var(--muted); line-height: 1.6; margin-top: 14px; }
+    .visit-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; list-style: none; }
+    .visit-photos figure { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--light); }
+    .visit-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .visit-photos figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: #fff; font-size: .76rem; font-weight: 700;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6));
+    }
+    @media (max-width: 860px) {
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-photos { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .visit-section { margin-top: 52px; }
+      .visit-play { width: 60px; height: 60px; }
+      .visit-play svg { width: 24px; height: 24px; }
+      .visit-card { padding: 22px 20px; }
+      .visit-photos { gap: 10px; }
+    }
+
     /* ── Footer ── */
     .site-footer { background: #1A1A1A; color: rgba(255,255,255,.65); margin-top: 88px; padding: 48px var(--g) 28px; }
     .footer-inner {
@@ -525,6 +585,7 @@
     .footer-inner .footer-head { color: #fff; font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
     .footer-inner a { display: block; color: rgba(255,255,255,.75); text-decoration: none; font-size: .86rem; padding: 4px 0; }
     .footer-inner a:hover { color: #fff; }
+    .footer-inner address { font-style: normal; font-size: .84rem; line-height: 1.7; margin-top: 12px; }
     .site-footer .home-disclaimer {
       max-width: 1160px; margin: 36px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12);
       color: rgba(255,255,255,.45); text-align: center; font-size: .76rem;
@@ -575,6 +636,7 @@
         <a href="english-bibles.html">English Bibles</a>
         <a href="indian-bibles.html">Indian Bibles</a>
         <a href="home-decor.html">Home Decor</a>
+        <a href="#visit">Visit us</a>
         <a href="#quoteSection" class="hh-cta">Get a Quote</a>
       </nav>
     </div>
@@ -790,6 +852,45 @@
     </div>
   </div>
 
+  <!-- ── Visit us ── -->
+  <section class="visit-section" id="visit">
+    <div class="sec-head">
+      <p class="sec-eyebrow">Visit us</p>
+      <h2>See where your Bibles are packed</h2>
+      <p>Every wholesale order is picked from our own stock, checked and packed by our team at our warehouse in Medchal, Telangana.</p>
+    </div>
+    <div class="visit-grid">
+      <button type="button" class="visit-video" id="visitVideo" data-yt="tglaJBiH1CM" aria-label="Play our warehouse tour video">
+        <img src="visit/warehouse-aisle.jpg" alt="Bible shelves and packed cartons in the Asha Books warehouse" loading="lazy" width="1040" height="780">
+        <span class="visit-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="visit-video-label"><strong>Take a tour of our warehouse</strong><span>1-minute video</span></span>
+      </button>
+      <div class="visit-card">
+        <p class="sec-eyebrow">Our warehouse</p>
+        <address>
+          <strong>Asha Books Wholesale</strong>
+          Next to Vignan School, Athvelly<br>
+          Medchal, Telangana
+        </address>
+        <div class="visit-rows">
+          <div class="visit-row"><span>Open</span><strong>Mon – Fri, 9 am – 5 pm</strong></div>
+          <div class="visit-row"><span>Phone</span><a href="tel:+919949475491">+91 99494 75491</a></div>
+        </div>
+        <div class="visit-ctas">
+          <a href="https://wa.me/919949475491?text=Hi%2C%20I%27d%20like%20to%20visit%20your%20warehouse" target="_blank" rel="noopener" class="btn-wa" onclick="if(typeof gtag!=='undefined')gtag('event','whatsapp_click',{event_category:'engagement',event_label:'visit_us'})">WhatsApp us</a>
+          <a href="tel:+919949475491" class="btn-red">Call us</a>
+        </div>
+        <p class="visit-note">Planning a visit? Call or WhatsApp ahead so our team can be ready for you.</p>
+      </div>
+    </div>
+    <div class="visit-photos">
+      <figure><img src="visit/team-picking.jpg" alt="Asha Books team picking Bibles from warehouse shelves" loading="lazy" width="800" height="600"><figcaption>Picked from our own stock</figcaption></figure>
+      <figure><img src="visit/packing-hall.jpg" alt="Team checking a bulk Bible order in the packing hall" loading="lazy" width="800" height="600"><figcaption>Every order checked</figcaption></figure>
+      <figure><img src="visit/packing-carton.jpg" alt="Bibles being packed into a carton" loading="lazy" width="800" height="600"><figcaption>Packed with care</figcaption></figure>
+      <figure><img src="visit/dispatch-handover.jpg" alt="Packed Bible order handed over for dispatch" loading="lazy" width="800" height="600"><figcaption>Handed over for dispatch</figcaption></figure>
+    </div>
+  </section>
+
   <!-- ── Request a Wholesale Quote ── -->
   <section class="quote-section" id="quoteSection">
     <div class="sec-head">
@@ -936,6 +1037,7 @@
       <div>
         <p class="footer-brand">Asha Books Wholesale</p>
         <p>Bibles and Christian literature in bulk for churches, Bible colleges, bookstores and ministries for over 30 years.</p>
+        <address>Next to Vignan School, Athvelly, Medchal, Telangana<br>Mon – Fri, 9 am – 5 pm</address>
       </div>
       <div>
         <p class="footer-head">Shop</p>
@@ -948,6 +1050,7 @@
         <a href="tel:+919949475491">+91 9949475491</a>
         <a href="https://wa.me/919949475491" target="_blank" rel="noopener">WhatsApp us</a>
         <a href="#quoteSection">Request a quote</a>
+        <a href="#visit">Visit us</a>
         <a href="international.html">International orders</a>
       </div>
     </div>
@@ -976,6 +1079,19 @@
         "contactType": "customer service",
         "availableLanguage": ["English", "Telugu", "Tamil", "Hindi"],
         "contactOption": "TollFree"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Next to Vignan School, Athvelly",
+        "addressLocality": "Medchal",
+        "addressRegion": "Telangana",
+        "addressCountry": "IN"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
       },
       "foundingDate": "1995",
       "areaServed": ["IN", "AE", "LK", "AU"],
@@ -1433,6 +1549,24 @@
 
       formWrap.style.display = 'none';
       successEl.style.display = 'block';
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var v = document.getElementById('visitVideo');
+    if (!v) return;
+    v.addEventListener('click', function () {
+      var box = document.createElement('div');
+      box.className = 'visit-video playing';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'Asha Books warehouse tour';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      v.replaceWith(box);
+      if (typeof gtag !== 'undefined') gtag('event', 'video_play', { event_category: 'engagement', event_label: 'warehouse_tour' });
     });
   })();
 </script>
