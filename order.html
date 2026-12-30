@@ -281,7 +281,7 @@
         </button>
         <div class="min-order-error" id="minOrderError">
           <strong>Minimum order not reached</strong>
-          Please add more items until your cart total reaches ₹25,000.
+          Please add more items until your cart total reaches ₹15,000.
         </div>
         <p class="form-disclaimer">
           This is an order enquiry. Our team will confirm availability and final pricing before dispatch.
@@ -348,7 +348,7 @@
     emailjs.init(EMAILJS_PUBLIC_KEY);
 
     // ── Read order from localStorage ────────────────────
-    const MIN_ORDER = 25000;
+    const MIN_ORDER = 15000;
 
     const saved = localStorage.getItem('ashaOrder');
     const order = saved ? JSON.parse(saved) : {};

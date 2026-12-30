@@ -2,7 +2,7 @@
 // Prices come live from products.js (generated from Mrp.xlsx), so sets stay in sync with the catalogue.
 // Each page defines window.SETS = { id: { name, unit, items: [{ isbn, qty }] } } before loading this file.
 (function () {
-  var MIN_ORDER = 25000;
+  var MIN_ORDER = 15000;
   var SETS = window.SETS || {};
   var CATALOGUE = (typeof PRODUCTS !== 'undefined') ? PRODUCTS : [];
 
@@ -45,7 +45,7 @@
     var t = setTotal(id);
     if (t === null) { el.textContent = ''; return; }
     var n = Math.ceil(MIN_ORDER / t);
-    el.textContent = n + ' ' + (n === 1 ? SETS[id].unit : SETS[id].units) + ' reach the ₹25,000 wholesale minimum';
+    el.textContent = n + ' ' + (n === 1 ? SETS[id].unit : SETS[id].units) + ' reach the ₹15,000 wholesale minimum';
   });
 
   // Quote form
@@ -68,7 +68,7 @@
       est.innerHTML = 'Estimated total: <strong>' + inr(total) + '</strong> at wholesale prices. We confirm stock and final pricing with your quote.';
       est.className = 'q-estimate ok';
     } else {
-      est.innerHTML = 'Estimated total: <strong>' + inr(total) + '</strong>. Orders under ₹25,000 are welcome at retail price — or add ' +
+      est.innerHTML = 'Estimated total: <strong>' + inr(total) + '</strong>. Orders under ₹15,000 are welcome at retail price — or add ' +
         (Math.ceil(MIN_ORDER / t) - q) + ' more ' + s.units + ' to reach wholesale pricing.';
       est.className = 'q-estimate low';
     }
