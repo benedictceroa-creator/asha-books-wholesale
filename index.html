@@ -125,34 +125,6 @@
 
     /* ── Trust Stats Strip ── */
 
-    /* ── Testimonials ── */
-    .testimonials-grid {
-      display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
-    }
-    .testimonial-card {
-      flex: 1; min-width: 240px; max-width: 280px;
-      background: var(--light); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px 20px 18px;
-      display: flex; flex-direction: column;
-    }
-    .testimonial-mark {
-      font-size: 2.8rem; line-height: .9; color: var(--red);
-      font-family: Georgia, serif; margin-bottom: 10px; opacity: .6;
-    }
-    .testimonial-text {
-      font-size: .83rem; color: var(--text); line-height: 1.75;
-      font-style: italic; flex: 1; margin-bottom: 18px;
-    }
-    .testimonial-author {
-      border-top: 1px solid var(--border); padding-top: 14px;
-    }
-    .testimonial-name {
-      font-size: .84rem; font-weight: 800; color: var(--dark);
-    }
-    .testimonial-org {
-      font-size: .75rem; color: var(--muted); margin-top: 3px;
-    }
-
     /* ── FAQ Section ── */
     .faq-item {
       border: 1px solid var(--border);
@@ -346,18 +318,6 @@
       .serve-list { display: none; }
       .faq-item summary { font-size: .83rem; padding: 15px 16px; }
       .faq-answer { padding: 0 16px 14px; font-size: .8rem; }
-      .testimonials-grid {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 12px;
-        margin: 0 -14px;
-        padding: 4px 14px 16px;
-        scrollbar-width: none;
-      }
-      .testimonials-grid::-webkit-scrollbar { display: none; }
-      .testimonial-card { min-width: 82vw; max-width: 82vw; flex-shrink: 0; scroll-snap-align: start; }
       .quote-row { flex-direction: column; gap: 14px; }
       .quote-submit { width: 100%; align-self: stretch; }
       .quote-field--mobile-hide { display: none; }
@@ -376,13 +336,13 @@
       font-size: .72rem; font-weight: 700; color: var(--red);
       text-transform: uppercase; letter-spacing: .16em; margin-bottom: 8px;
     }
-    .sec-head h2, .about-text h2 {
+    .sec-head h2 {
       font-size: 1.75rem; font-weight: 800; color: var(--dark); letter-spacing: -.01em; line-height: 1.2;
     }
     .sec-head p { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 10px auto 0; max-width: 560px; }
     .sec-head .sec-eyebrow { font-size: .72rem; color: var(--red); margin: 0 0 8px; max-width: none; }
-    .serve-section, .faq-section, .testimonials-section { width: 100%; margin-top: 80px; }
-    .serve-section, .testimonials-section { max-width: 920px; }
+    .serve-section, .faq-section { width: 100%; margin-top: 80px; }
+    .serve-section { max-width: 920px; }
     .faq-section { max-width: 700px; }
 
     /* ── Header ── */
@@ -465,17 +425,7 @@
       .hero-ctas .btn-red, .hero-ctas .btn-ghost { flex: 1 1 100%; }
     }
 
-    /* ── About band ── */
-    .about-band { background: #FAF7F2; border-top: 1px solid #EFE7DA; border-bottom: 1px solid #EFE7DA; margin-top: 80px; padding: 72px var(--g) 56px; }
-    .about {
-      max-width: 1160px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center;
-    }
-    .about-text h2 { font-size: 2rem; margin-bottom: 16px; }
-    .about-text p { font-size: .98rem; color: #555; line-height: 1.75; max-width: 520px; }
-    .about-text .sec-eyebrow { font-size: .72rem; color: var(--red); margin-bottom: 10px; }
-    .about-text .about-promise { color: var(--red); font-weight: 700; margin-top: 14px; }
-    .about-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    /* ── Buttons ── */
     .btn-red, .btn-wa {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 12px 22px; border-radius: 8px; font-size: .9rem; font-weight: 700; text-decoration: none;
@@ -485,31 +435,6 @@
     .btn-red:hover { background: var(--red-dark); }
     .btn-wa { border: 1.5px solid #25D366; color: #1a7f45; background: #fff; }
     .btn-wa:hover { background: #25D366; color: #fff; }
-    .about-card {
-      background: #fff; border: 1px solid #EADFCF; border-radius: 16px; padding: 22px 26px 8px;
-      box-shadow: 0 8px 28px rgba(90,60,20,.06);
-    }
-    .about-card-title {
-      font-size: .72rem; font-weight: 700; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px;
-    }
-    .price-row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 15px 0; border-bottom: 1px solid var(--border); font-size: .92rem; color: var(--text);
-    }
-    .price-row:last-child { border-bottom: 0; }
-    .price-row strong { color: var(--red); font-weight: 800; white-space: nowrap; }
-    .about-stats {
-      max-width: 1160px; margin: 56px auto 0; padding-top: 36px; border-top: 1px solid #E8DECF;
-      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
-    }
-    .about-stats > div + div { border-left: 1px solid #E8DECF; }
-    .trust-num { display: block; font-size: 2.2rem; font-weight: 900; color: var(--red); line-height: 1; }
-    .trust-label {
-      display: block; margin-top: 8px; font-size: .72rem; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: .08em;
-    }
-
     /* ── Quote extras ── */
     .intl-note { margin-top: 22px; text-align: center; font-size: .82rem; color: var(--muted); line-height: 1.6; }
     .intl-note a { color: var(--dark); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--border); }
@@ -579,7 +504,6 @@
 
     @media (max-width: 860px) {
       .hh-nav a:not(.hh-cta) { display: none; }
-      .about { grid-template-columns: 1fr; gap: 32px; }
     }
     @media (max-width: 640px) {
       .hh-logo { height: 38px; }
@@ -587,16 +511,7 @@
       .section { margin-top: 44px; }
       .sec-head { margin-bottom: 20px; }
       .sec-head h2 { font-size: 1.35rem; }
-      .serve-section, .faq-section, .testimonials-section, .quote-section { margin-top: 52px; }
-      .about-band { margin-top: 52px; padding: 44px var(--g) 36px; }
-      .about-text h2 { font-size: 1.5rem; }
-      .about-text p { font-size: .9rem; }
-      .about-ctas a { flex: 1 1 100%; }
-      .about-card { padding: 16px 18px 4px; }
-      .price-row { font-size: .86rem; padding: 13px 0; }
-      .about-stats { margin-top: 36px; padding-top: 26px; }
-      .trust-num { font-size: 1.5rem; }
-      .trust-label { font-size: .64rem; }
+      .serve-section, .faq-section, .quote-section { margin-top: 52px; }
       .site-footer { margin-top: 56px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
       .footer-inner > div:first-child { grid-column: 1 / -1; }
@@ -712,33 +627,6 @@
     <button class="dl-btn" id="dlStripBtn">Download Price List &rarr;</button>
   </div>
 
-  <!-- ── About Us ── -->
-  <section class="about-band bleed" id="about">
-    <div class="about">
-      <div class="about-text">
-        <p class="sec-eyebrow">About us</p>
-        <h2>Looking to buy Bibles in bulk?</h2>
-        <p>Our experienced team has served churches, Bible colleges, Christian bookstores, mission organisations and corporate gifting clients since 2007, building on our founder's 30+ years of experience in Bibles and Christian books.</p>
-        <p class="about-promise">Let us know what you need and we will offer you our lowest wholesale pricing.</p>
-        <div class="about-ctas">
-          <a href="#quoteSection" class="btn-red">Request a quote &rarr;</a>
-          <a href="https://wa.me/919949475491" target="_blank" rel="noopener" class="btn-wa" onclick="if(typeof gtag!=='undefined')gtag('event','whatsapp_click',{event_category:'engagement',event_label:'about_home'})">WhatsApp +91 9949475491</a>
-        </div>
-      </div>
-      <div class="about-card">
-        <p class="about-card-title">Wholesale pricing</p>
-        <div class="price-row"><span>English Bibles</span><strong>from ₹118/copy</strong></div>
-        <div class="price-row"><span>Indian Language Bibles</span><strong>10% off</strong></div>
-        <div class="price-row"><span>Minimum wholesale order</span><strong>₹25,000</strong></div>
-      </div>
-    </div>
-    <div class="about-stats">
-      <div><span class="trust-num">30+</span><span class="trust-label">Years of experience</span></div>
-      <div><span class="trust-num">10+</span><span class="trust-label">Bible languages</span></div>
-      <div><span class="trust-num">24hr</span><span class="trust-label">Quote response</span></div>
-    </div>
-  </section>
-
   <!-- ── Who We Serve ── -->
   <div class="serve-section">
     <div class="sec-head">
@@ -795,44 +683,6 @@
           <li>Telugu, Tamil, Hindi &amp; other Indian Language Bibles</li>
           <li>Scripture home decor &amp; verse frames</li>
         </ul>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── Testimonials ── -->
-  <div class="testimonials-section">
-    <div class="sec-head">
-      <p class="sec-eyebrow">Testimonials</p>
-      <h2>What our customers say</h2>
-    </div>
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">I received the Bible in very good condition. I'm so happy with my purchase! Thank you for providing Bibles at such affordable prices. May God bless the work you do and expand your ministry. I would definitely recommend Asha Books to others.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Medak, Telangana</p>
-        </div>
-      </div>
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">Ordered Our Daily Bread from Asha Books and I'm genuinely impressed — great service, careful packaging, and such a lovely read to add to my shelf.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Lucknow, Uttar Pradesh</p>
-        </div>
-      </div>
-
-      <div class="testimonial-card">
-        <div class="testimonial-mark">"</div>
-        <p class="testimonial-text">Received my order earlier than expected. Thank you for the excellent service. God bless you and the wonderful ministry you are involved in. Thanks once again.</p>
-        <div class="testimonial-author">
-          <p class="testimonial-name">Verified Customer</p>
-          <p class="testimonial-org">Mumbai, Maharashtra</p>
-        </div>
       </div>
 
     </div>
