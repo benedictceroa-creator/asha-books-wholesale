@@ -518,28 +518,25 @@
     .visit-section { width: 100%; max-width: 1160px; margin-top: 80px; }
     .visit-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: stretch; }
     .visit-video {
-      position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer;
-      border-radius: 16px; overflow: hidden; background: #1A1A1A; font: inherit;
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      border-radius: 16px; overflow: hidden; background: #1A1A1A;
     }
-    .visit-video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-    .visit-video:hover img { transform: scale(1.03); }
-    .visit-video:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.62)); }
-    .visit-play {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1;
-      width: 76px; height: 76px; border-radius: 50%; background: var(--red);
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      transition: transform .18s, background .18s;
-    }
-    .visit-video:hover .visit-play { transform: translate(-50%, -50%) scale(1.07); background: var(--red-dark); }
-    .visit-play svg { width: 30px; height: 30px; margin-left: 4px; fill: #fff; }
+    .visit-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .visit-video:after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.6)); }
     .visit-video-label {
-      position: absolute; left: 22px; bottom: 18px; right: 22px; z-index: 1; text-align: left; color: #fff;
+      position: absolute; left: 22px; bottom: 18px; right: 70px; z-index: 1; color: #fff;
     }
     .visit-video-label strong { display: block; font-size: 1.05rem; font-weight: 800; }
     .visit-video-label span { font-size: .8rem; opacity: .85; }
-    .visit-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .visit-video.playing { cursor: default; }
-    .visit-video.playing:after { display: none; }
+    .visit-toggle {
+      position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+      border: 0; cursor: pointer; background: rgba(255,255,255,.88); display: flex; align-items: center; justify-content: center;
+    }
+    .visit-toggle:hover { background: #fff; }
+    .visit-toggle svg { width: 16px; height: 16px; fill: var(--dark); }
+    .visit-toggle .i-play { display: none; margin-left: 2px; }
+    .visit-toggle.paused .i-play { display: block; }
+    .visit-toggle.paused .i-pause { display: none; }
     .visit-card {
       background: #FAF7F2; border: 1px solid #EADFCF; border-radius: 16px; padding: 28px 26px;
       display: flex; flex-direction: column;
@@ -568,8 +565,6 @@
     }
     @media (max-width: 640px) {
       .visit-section { margin-top: 52px; }
-      .visit-play { width: 60px; height: 60px; }
-      .visit-play svg { width: 24px; height: 24px; }
       .visit-card { padding: 22px 20px; }
       .visit-photos { gap: 10px; }
     }
@@ -860,11 +855,14 @@
       <p>Every wholesale order is picked from our own stock, checked and packed by our team at our warehouse in Medchal, Telangana.</p>
     </div>
     <div class="visit-grid">
-      <button type="button" class="visit-video" id="visitVideo" data-yt="tglaJBiH1CM" aria-label="Play our warehouse tour video">
-        <img src="visit/warehouse-aisle.jpg" alt="Bible shelves and packed cartons in the Asha Books warehouse" loading="lazy" width="1040" height="780">
-        <span class="visit-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="visit-video-label"><strong>Take a tour of our warehouse</strong><span>1-minute video</span></span>
-      </button>
+      <div class="visit-video">
+        <video id="visitVideo" muted loop playsinline preload="none" poster="visit/warehouse-aisle.jpg" data-src="visit/warehouse-tour.mp4" aria-label="Our team picking and packing Bible orders in the Asha Books warehouse"></video>
+        <span class="visit-video-label"><strong>Inside our warehouse</strong><span>Picking, checking and packing bulk orders</span></span>
+        <button type="button" class="visit-toggle paused" id="visitToggle" aria-label="Play video">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
       <div class="visit-card">
         <p class="sec-eyebrow">Our warehouse</p>
         <address>
@@ -1556,19 +1554,28 @@
 <script>
   (function () {
     var v = document.getElementById('visitVideo');
-    if (!v) return;
-    v.addEventListener('click', function () {
-      var box = document.createElement('div');
-      box.className = 'visit-video playing';
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
-      f.title = 'Asha Books warehouse tour';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      box.appendChild(f);
-      v.replaceWith(box);
-      if (typeof gtag !== 'undefined') gtag('event', 'video_play', { event_category: 'engagement', event_label: 'warehouse_tour' });
+    var btn = document.getElementById('visitToggle');
+    if (!v || !btn) return;
+    var userPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function load() { if (!v.src) v.src = v.dataset.src; }
+    function sync() {
+      var paused = v.paused;
+      btn.classList.toggle('paused', paused);
+      btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    }
+    function play() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    btn.addEventListener('click', function () {
+      if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
     });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { if (!userPaused) play(); } else if (!v.paused) { v.pause(); }
+        });
+      }, { threshold: 0.35 }).observe(v);
+    }
   })();
 </script>
 </body>
