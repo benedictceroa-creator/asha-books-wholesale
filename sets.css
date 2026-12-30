@@ -73,6 +73,21 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .set-card--wide .set-items { grid-column: 1; margin-bottom: 0; }
 .set-card--wide .set-buy { grid-column: 2; grid-row: 1 / span 4; }
 
+/* Library shelf card */
+.set-covers--row { height: 200px; gap: 10px; }
+.set-covers--row img, .set-covers--row img + img { height: 160px; max-width: 18%; margin-left: 0; }
+.set-items--cols { columns: 2; column-gap: 32px; border-top: 0; }
+.set-items--cols li { break-inside: avoid; border-top: 0; }
+.set-library-buy { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 6px; }
+.set-library-buy .set-price-row { gap: 12px; justify-content: flex-start; }
+.set-library-buy .set-min { margin: 6px 0 0; }
+.set-library-buy .btn-primary { width: auto; padding: 13px 26px; }
+
+/* Jump links under hero */
+.jump-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.jump-links a { font-size: .8rem; font-weight: 700; color: var(--dark); text-decoration: none; padding: 7px 14px; border-radius: 20px; background: var(--light); border: 1px solid var(--border); }
+.jump-links a:hover { border-color: var(--red); color: var(--red); }
+
 /* Single-title tiles (VBS tiers) */
 .tier { margin-top: 28px; }
 .tier-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
@@ -161,6 +176,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   .set-card--wide .set-covers { width: auto; height: 180px; border-right: 0; border-bottom: 1px solid var(--cream-line); align-items: flex-end; padding: 22px 20px 0; }
   .set-card--wide .set-body { display: flex; align-items: stretch; }
   .set-card--wide .set-items { margin-bottom: 16px; }
+  .set-covers--row { height: 150px; gap: 6px; padding: 18px 12px 0; }
+  .set-covers--row img, .set-covers--row img + img { height: 112px; }
+  .set-items--cols { columns: 1; }
+  .set-library-buy .btn-primary { width: 100%; }
   .set-covers { height: 180px; }
   .set-covers img { height: 146px; }
   .set-covers img + img { height: 128px; }
