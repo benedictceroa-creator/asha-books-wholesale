@@ -102,6 +102,9 @@
     .serve-grid {
       display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
     }
+    .serve-card--link { text-decoration: none; color: inherit; transition: border-color .18s, box-shadow .18s; }
+    .serve-card--link:hover { border-color: var(--red); box-shadow: 0 8px 24px rgba(200,32,53,.08); }
+    .serve-more { display: inline-block; margin-top: 14px; font-size: .82rem; font-weight: 700; color: var(--red); }
     .serve-card {
       flex: 1; min-width: 220px; max-width: 272px;
       background: var(--light); border: 1px solid var(--border);
@@ -316,6 +319,8 @@
       .serve-icon { margin-bottom: 0; flex-shrink: 0; width: 32px; height: 32px; }
       .serve-name { font-size: .8rem; margin-bottom: 0; }
       .serve-list { display: none; }
+      .serve-more { display: none; }
+      .serve-card--link .serve-name:after { content: " →"; color: var(--red); }
       .faq-item summary { font-size: .83rem; padding: 15px 16px; }
       .faq-answer { padding: 0 16px 14px; font-size: .8rem; }
       .quote-row { flex-direction: column; gap: 14px; }
@@ -635,7 +640,7 @@
     </div>
     <div class="serve-grid">
 
-      <div class="serve-card">
+      <a class="serve-card serve-card--link" href="churches.html">
         <div class="serve-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v6M9 5h6"/>
@@ -645,14 +650,15 @@
         </div>
         <p class="serve-name">Churches</p>
         <ul class="serve-list">
-          <li>Outreach Bibles for Sunday distribution</li>
-          <li>Pocket Bibles for mission trips</li>
-          <li>Standard KJV / NIV for congregation gifts</li>
-          <li>Large Print Bibles for elderly members</li>
+          <li>Matching pew Bibles for every row</li>
+          <li>Giant Print Bibles for elderly members</li>
+          <li>VBS prize Bibles for every child</li>
+          <li>Economy Bibles for visitors &amp; outreach</li>
         </ul>
-      </div>
+        <span class="serve-more">Pew &amp; VBS Bibles &rarr;</span>
+      </a>
 
-      <div class="serve-card">
+      <a class="serve-card serve-card--link" href="bible-colleges.html">
         <div class="serve-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/>
@@ -661,12 +667,13 @@
         </div>
         <p class="serve-name">Bible Colleges</p>
         <ul class="serve-list">
-          <li>Course Bible sets for incoming students</li>
+          <li>Ready-made Bible sets for incoming students</li>
           <li>Study Bibles &amp; Reference Bibles for academics</li>
           <li>Thinline editions for daily carry</li>
           <li>Indian Language Bibles for vernacular ministry</li>
         </ul>
-      </div>
+        <span class="serve-more">Student Bible sets &rarr;</span>
+      </a>
 
       <div class="serve-card">
         <div class="serve-icon">
@@ -876,6 +883,8 @@
         <p class="footer-head">Shop</p>
         <a href="english-bibles.html">English Bibles</a>
         <a href="indian-bibles.html">Indian Language Bibles</a>
+        <a href="churches.html">Pew &amp; VBS Bibles</a>
+        <a href="bible-colleges.html">Bible College Sets</a>
         <a href="home-decor.html">Home Decor</a>
       </div>
       <div>
