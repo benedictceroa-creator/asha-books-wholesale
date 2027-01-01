@@ -373,6 +373,8 @@
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
       <a href="indian-bibles.html" class="nav-link" style="font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:7px;transition:background .15s,color .15s;" onmouseover="this.style.background='#F6F6F6';this.style.color='#1A1A1A'" onmouseout="this.style.background='';this.style.color=''">Indian Bibles</a>
+      <a href="churches.html" class="nav-link" style="font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:7px;transition:background .15s,color .15s;" onmouseover="this.style.background='#F6F6F6';this.style.color='#1A1A1A'" onmouseout="this.style.background='';this.style.color=''">Churches</a>
+      <a href="bible-colleges.html" class="nav-link" style="font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:7px;transition:background .15s,color .15s;" onmouseover="this.style.background='#F6F6F6';this.style.color='#1A1A1A'" onmouseout="this.style.background='';this.style.color=''">Bible Colleges</a>
       <a href="home-decor.html" class="nav-link" style="font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:7px;transition:background .15s,color .15s;" onmouseover="this.style.background='#F6F6F6';this.style.color='#1A1A1A'" onmouseout="this.style.background='';this.style.color=''">Home Decor</a>
       <button class="order-toggle" id="orderToggle">
         &#128722; Order&nbsp;<span class="order-badge" id="orderBadge">0</span>
@@ -394,6 +396,30 @@
 
   <!-- ── Catalogue ── -->
   <div class="cat-wrapper">
+
+  <!-- ── Church & Bible college sets ── -->
+  <aside class="org-band" aria-label="Ready-made Bibles for churches and Bible colleges">
+    <style>
+      .org-band { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 22px; }
+      .org-band a { display: flex; align-items: center; gap: 14px; background: #FAF7F2; border: 1px solid #EADFCF; border-radius: 14px; padding: 16px 18px; text-decoration: none; color: #1A1A1A; transition: border-color .15s, box-shadow .15s; }
+      .org-band a:hover { border-color: #C82035; box-shadow: 0 6px 18px rgba(90,60,20,.08); }
+      .org-band .ob-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
+      .org-band strong { display: block; font-size: .92rem; font-weight: 800; margin-bottom: 2px; }
+      .org-band span.ob-text { display: block; font-size: .8rem; color: #6B6B6B; line-height: 1.5; }
+      .org-band em { font-style: normal; font-weight: 700; color: #C82035; white-space: nowrap; font-size: .84rem; margin-left: auto; }
+      @media (max-width: 760px) { .org-band { grid-template-columns: 1fr; gap: 10px; } .org-band em { display: none; } }
+    </style>
+    <a href="churches.html" onclick="if(window.gtag)gtag('event','org_band_click',{event_category:'navigation',event_label:'churches_english'})">
+      <span class="ob-icon" aria-hidden="true">⛪</span>
+      <span><strong>Buying for a church?</strong><span class="ob-text">Pew Bibles in English, Telugu &amp; bilingual, VBS packs, baptism and wedding Bibles — with name-stamping</span></span>
+      <em>Church Bibles &rarr;</em>
+    </a>
+    <a href="bible-colleges.html" onclick="if(window.gtag)gtag('event','org_band_click',{event_category:'navigation',event_label:'colleges_english'})">
+      <span class="ob-icon" aria-hidden="true">🎓</span>
+      <span><strong>Buying for a Bible college or seminary?</strong><span class="ob-text">Student sets in English &amp; Telugu priced per student, graduation Bibles and a library shelf</span></span>
+      <em>College sets &rarr;</em>
+    </a>
+  </aside>
 
     <div class="cat-controls">
       <div class="search-wrap">

@@ -121,6 +121,28 @@ section[id], .gift-group { scroll-margin-top: 84px; }
 .title-tile p { font-size: .82rem; font-weight: 700; color: var(--dark); line-height: 1.35; }
 .title-tile .t-price { display: block; margin-top: 4px; color: var(--red); font-weight: 800; }
 
+/* Language sub-groups (Telugu / bilingual) */
+.lang-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 40px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.lang-head h3 { font-size: 1.1rem; font-weight: 800; color: var(--dark); }
+.lang-head p { font-size: .85rem; color: var(--muted); flex: 1 1 320px; }
+.lang-tag { display: inline-block; font-size: .7rem; font-weight: 800; color: var(--red); background: #FFF1F3; border: 1px solid #F3C6CD; border-radius: 20px; padding: 2px 9px; margin-left: 6px; vertical-align: middle; letter-spacing: .02em; }
+
+/* Personalisation */
+.personal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.personal-card { background: var(--cream); border: 1px solid var(--cream-line); border-radius: 18px; padding: 24px; }
+.personal-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+.personal-card p { font-size: .86rem; color: var(--muted); line-height: 1.65; }
+.personal-card ul { margin: 12px 0 0 18px; font-size: .84rem; color: var(--text); line-height: 1.8; }
+.personal-sample { margin-top: 14px; background: #fff; border: 1px dashed #D9C6A8; border-radius: 12px; padding: 16px; text-align: center; font-family: Georgia, 'Times New Roman', serif; color: #5B4630; font-size: .9rem; line-height: 1.7; }
+.personal-sample strong { display: block; font-size: 1.05rem; color: var(--dark); }
+.personal-note { margin-top: 16px; font-size: .82rem; color: var(--muted); }
+.q-checks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 2px 0 14px; }
+.q-checks legend { font-size: .8rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; width: 100%; }
+.q-checks label { display: flex; align-items: center; gap: 8px; font-size: .86rem; color: var(--text); cursor: pointer; }
+.q-checks input { width: 18px; height: 18px; accent-color: var(--red); }
+fieldset.q-checks { border: 0; padding: 0; }
+@media (max-width: 760px) { .personal-grid { grid-template-columns: 1fr; } }
+
 /* Info band */
 .info-band { margin-top: 64px; background: var(--cream); border: 1px solid var(--cream-line); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .info-band strong { display: block; font-size: .95rem; color: var(--dark); margin-bottom: 6px; }
